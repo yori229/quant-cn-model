@@ -1,0 +1,188 @@
+timezone: Asia/Shanghai
+trading_days_per_year: 242
+default_nav_cny: 1000000
+lookback_calendar_days: 800
+min_bars: 60
+preferred_bars: 260
+book_vol_target: 0.1
+risk_fraction_per_name: 0.0075
+max_name_weight: 0.15
+max_theme_weight: 0.3
+max_names_per_book: 8
+max_names_per_group: 2
+no_average_down: true
+donchian_entry_fast: 20
+donchian_entry_slow: 55
+donchian_exit_fast: 10
+donchian_exit_slow: 20
+tsmom_windows:
+- 21
+- 63
+- 252
+tsmom_min_score: 0.34
+atr_window: 20
+realized_vol_window: 20
+ma_regime: 200
+breadth_window: 20
+breadth_on_threshold: 0.4
+costs:
+  etf_round_trip: 0.002
+  stock_round_trip: 0.003
+  futures_round_trip_bps: 0.0008
+  futures_ticks_each_way: 2
+  options_premium_haircut: 0.08
+  min_stop_to_cost_multiple: 2.0
+min_etf_adv_cny: 100000000
+limit_lock_threshold: 0.095
+equity_long_only: true
+defensive_etfs:
+- '518880'
+- '511010'
+- '511260'
+- '511520'
+etf_universe:
+- code: '510300'
+  market: sh
+  name: 沪深300ETF
+  theme: equity_beta
+  lot: 100
+- code: '159919'
+  market: sz
+  name: 沪深300ETF嘉实
+  theme: equity_beta
+  lot: 100
+- code: '510050'
+  market: sh
+  name: 上证50ETF
+  theme: finance_large
+  lot: 100
+- code: '510500'
+  market: sh
+  name: 中证500ETF
+  theme: equity_mid
+  lot: 100
+- code: '159922'
+  market: sz
+  name: 中证500ETF嘉实
+  theme: equity_mid
+  lot: 100
+- code: '512100'
+  market: sh
+  name: 中证1000ETF
+  theme: equity_small
+  lot: 100
+- code: '159915'
+  market: sz
+  name: 创业板ETF
+  theme: growth
+  lot: 100
+- code: '588000'
+  market: sh
+  name: 科创50ETF
+  theme: growth
+  lot: 100
+- code: '588080'
+  market: sh
+  name: 科创50ETF易方达
+  theme: growth
+  lot: 100
+- code: '512480'
+  market: sh
+  name: 半导体ETF
+  theme: growth
+  lot: 100
+- code: '159995'
+  market: sz
+  name: 芯片ETF
+  theme: growth
+  lot: 100
+- code: '512880'
+  market: sh
+  name: 证券ETF
+  theme: finance_large
+  lot: 100
+- code: '512800'
+  market: sh
+  name: 银行ETF
+  theme: finance_large
+  lot: 100
+- code: '518880'
+  market: sh
+  name: 黄金ETF
+  theme: precious
+  lot: 100
+- code: '511010'
+  market: sh
+  name: 国债ETF
+  theme: rates
+  lot: 100
+- code: '515650'
+  market: sh
+  name: 消费ETF
+  theme: consumer
+  lot: 100
+index_universe:
+- code: '000300'
+  market: sh
+  name: 沪深300
+  role: regime_primary
+- code: 000905
+  market: sh
+  name: 中证500
+  role: regime_secondary
+- code: '399006'
+  market: sz
+  name: 创业板指
+  role: regime_growth
+- code: '000016'
+  market: sh
+  name: 上证50
+  role: regime_large
+- code: 000852
+  market: sh
+  name: 中证1000
+  role: regime_small
+- code: 000688
+  market: sh
+  name: 科创50
+  role: regime_growth
+futures_universe:
+- sina: JM0
+  name: 焦煤
+  exchange: DCE
+  theme: ferrous
+  multiplier: 60
+  tick: 0.5
+  night: 21:00-23:00
+  session_note: 有夜盘
+futures_roll:
+  days_before_expiry: 5
+  note: 信号使用新浪主力连续。实盘交易当前主力，在交割月前5个交易日或次月成交量/持仓连续两日超过当月时换月。股指通常在到期周周一至周三、或量仓切换时移仓。商品不持有进入交割。连续合约在换月附近可能出现缺口，若单日跳空超过3倍ATR，不作为新开仓依据。
+options:
+  underlyings:
+  - code: '510300'
+    market: sh
+    name: 沪深300ETF
+    sina_list: 300ETF
+  - code: '510050'
+    market: sh
+    name: 上证50ETF
+    sina_list: 50ETF
+  - code: '510500'
+    market: sh
+    name: 中证500ETF
+    sina_list: 500ETF
+  - code: '588000'
+    market: sh
+    name: 科创50ETF
+    sina_list: 科创50
+  - code: '159915'
+    market: sz
+    name: 创业板ETF
+    sina_list: 创业板
+  min_dte_new: 7
+  expiry_rule: fourth_wednesday
+  no_naked_short_vol: true
+  iv_rich_threshold: 1.25
+  iv_cheap_threshold: 0.9
+  spread_width_atr_mult: 1.0
